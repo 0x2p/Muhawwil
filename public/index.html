@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#5B3EE4"><meta name="description" content="مُحوّل — تحويل ملفاتك محليًا، بواجهة عربية بسيطة."><title>مُحوّل</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/refinement.css"><script src="/vendor/gsap.min.js" defer></script><link rel="stylesheet" href="/converter.css"><script src="/i18n.js" defer></script><script src="/conversion-flow.js" defer></script><script src="/app.js" defer></script><script src="/desktop-ui.js" defer></script><script src="/image-renderer.js" defer></script><script src="/image-editor.js" defer></script><script src="/motion.js" defer></script><link rel="stylesheet" href="/image-editor.css"><link rel="stylesheet" href="/video-editor.css"><script src="/video-model.js" defer></script><script src="/video-editor.js" defer></script><link rel="stylesheet" href="/app-design.css"><script src="/app-design.js" defer></script><script src="/nav-selection.js" defer></script></head>
+<body>
+<a class="skip-link" href="#mainContent">انتقل للمحتوى</a>
+<aside class="sidebar" id="appSidebar" aria-label="أقسام البرنامج">
+ <div class="sidebar-inner">
+  <div id="sidebarSelection" class="nav-selection-indicator" aria-hidden="true"></div>
+  <a class="brand" href="#" id="brandHome" aria-label="مُحوّل — الرئيسية">
+   <span class="brand-lockup"><img class="brand-light" src="/brand/muhawwil-horizontal-color.svg" alt="مُحوّل"><img class="brand-dark" src="/brand/muhawwil-horizontal-dark.svg" alt="مُحوّل"></span>
+   <span class="brand-compact" aria-hidden="true"><img class="brand-light" src="/brand/muhawwil-symbol.svg" alt=""><img class="brand-dark" src="/brand/muhawwil-symbol-dark.svg" alt=""></span>
+  </a>
+  <p class="nav-caption">القائمة الرئيسية</p>
+  <nav aria-label="أدوات الملفات">
+   <button class="nav-item active" id="convertViewBtn" aria-label="تحويل الملفات" aria-current="page"><span class="nav-icon" data-icon="swap"></span><span class="nav-label">تحويل الملفات</span></button>
+   <button class="nav-item" id="compressViewBtn" aria-label="ضغط الملفات"><span class="nav-icon" data-icon="compress"></span><span class="nav-label">ضغط الملفات</span></button>
+   <button class="nav-item" id="imageEditorBtn" aria-label="تحرير الصور"><span class="nav-icon" data-icon="edit"></span><span class="nav-label">تحرير الصور</span></button>
+   <button class="nav-item" id="videoEditorBtn" aria-label="تحرير الفيديو"><span class="nav-icon" data-icon="video"></span><span class="nav-label">تحرير الفيديو</span></button>
+  </nav>
+  <p class="nav-caption records-caption">السجلات</p>
+  <nav aria-label="السجلات">
+   <button class="nav-item" id="archiveViewBtn" aria-label="سجل الملفات"><span class="nav-icon" data-icon="archive"></span><span class="nav-label">سجل الملفات</span></button>
+   <button class="nav-item" id="historyBtn" aria-label="عمليات التحويل"><span class="nav-icon" data-icon="clock"></span><span class="nav-label">عمليات التحويل</span><span class="count" id="jobCount" title="العمليات المكتملة">0</span></button>
+  </nav>
+  <nav id="categories" aria-label="أقسام التحويل" hidden></nav>
+  <div class="sidebar-bottom">
+   <div class="wheel-shortcut-block"><button class="nav-item wheel-shortcut-summary" id="wheelShortcutSummary" type="button" aria-label="اختصار العجلة، فتح الإعدادات" title="اختصار العجلة"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6m0 4v6M4 12h6m4 0h6M6.35 6.35l4.24 4.24m2.82 2.82l4.24 4.24M6.35 17.65l4.24-4.24m2.82-2.82l4.24-4.24"/></svg></span><span class="nav-label">اختصار العجلة</span><kbd class="shortcut-key" id="sidebarWheelShortcut" dir="ltr">—</kbd></button></div>
+   <button class="nav-item" id="settingsBtn" aria-label="الإعدادات"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">الإعدادات</span></button>
+   <button class="nav-item" id="helpBtn" aria-label="دليل الاستخدام"><span class="nav-icon" data-icon="help"></span><span class="nav-label">دليل الاستخدام</span></button>
+  </div>
+ </div>
+</aside>
+<div id="navigationTooltip" class="navigation-tooltip" role="tooltip" hidden></div>
+<div class="app-shell">
+ <header class="topbar"><div class="topbar-start"><button id="sidebarToggle" class="icon-button sidebar-toggle" type="button" aria-label="تصغير القائمة" aria-expanded="true" aria-controls="appSidebar" title="تصغير القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b id="breadcrumb">تحويل الملفات</b></div><div class="top-actions"><button id="languageToggle" class="appearance-trigger language-toggle" type="button" aria-label="تغيير اللغة" title="تغيير اللغة" disabled><bdi>E</bdi></button><div class="appearance-picker">
+ <button class="appearance-trigger" id="appearanceTrigger" type="button" aria-label="مظهر البرنامج" aria-expanded="false" aria-controls="appearanceOptions" popovertarget="appearanceOptions">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>
+  <bdi id="appearanceLabel">فاتح</bdi>
+  <svg class="appearance-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+ </button>
+ <div class="appearance-options" id="appearanceOptions" popover aria-label="مظهر البرنامج">
+  <button type="button" data-theme-choice="light" aria-pressed="true" autofocus><span>فاتح</span></button>
+  <button type="button" data-theme-choice="dark" aria-pressed="false"><span>داكن</span></button>
+ </div>
+</div></div></header>
+ <main id="mainContent" tabindex="-1">
+<section id="archiveView" hidden><div class="section-heading"><div><h1>سجل الملفات</h1><p class="muted">ملفاتك التي تم تحويلها سابقًا.</p></div><div class="archive-actions"><button id="refreshArchive" class="button">تحديث السجل</button><button id="selectArchive" class="button" disabled>تحديد</button><button id="deleteAllArchive" class="text-button danger-text" disabled>حذف السجل كاملًا</button></div></div><label for="historySearch">البحث باسم الملف</label><input id="historySearch" type="search" placeholder="ابحث في التحويلات السابقة…"><p id="historyStatus" role="status"></p><div id="archiveSelection" class="archive-selection" hidden><label><input id="selectAllArchive" type="checkbox">تحديد الكل</label><span id="archiveSelectionCount" role="status"></span><button id="deleteSelectedArchive" class="button danger" disabled>حذف المحدد</button></div><div id="archiveList"></div></section>
+<section id="videoEditorView" hidden aria-labelledby="videoEditorTitle">
+ <div class="editor-heading"><h1 id="videoEditorTitle">تحرير الفيديو</h1><div class="editor-heading-actions"><label for="videoInput" class="button"><span data-icon="plus"></span>إضافة فيديو</label><input id="videoInput" type="file" multiple accept=".mp4,.mov,.mkv,.webm,.avi,.wmv" class="file-input"><button id="videoSaveParts" class="button" hidden disabled>حفظ الأجزاء</button><button id="videoSave" class="button primary" disabled><span data-icon="download"></span>حفظ الفيديو</button></div></div>
+ <div class="video-layout">
+  <div class="video-main panel">
+   <div class="editor-preview-heading"><span id="videoFileName" dir="auto"></span><div class="editor-history-actions"><button id="videoUndo" class="icon-button" aria-label="تراجع" disabled><span data-icon="undo"></span></button><button id="videoRedo" class="icon-button" aria-label="إعادة" disabled><span data-icon="redo"></span></button><button id="videoClear" class="text-button danger-text" disabled>إزالة الكل</button></div></div>
+   <div id="videoStage" class="video-stage"><div id="videoEmpty" class="editor-empty"><span data-icon="video"></span><h2>أضف فيديو</h2><p>اسحبه هنا أو اختره من جهازك.</p><label for="videoInput" class="button">اختيار فيديو</label></div><canvas id="videoCanvas" hidden tabindex="0" aria-label="معاينة الفيديو، واسحب لتحديد إطار القص"></canvas><video id="videoSource" preload="metadata" playsinline hidden></video><span id="videoLoading" class="video-loading" hidden role="status">جارٍ تجهيز المعاينة…</span></div>
+   <div id="videoCropActions" class="video-crop-actions" hidden><label for="videoCropRatio">نسبة القص</label><select id="videoCropRatio"><option value="free">حر</option><option value="original">الأصلية</option><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>4:5</option><option>3:2</option></select><button id="videoApplyCrop" class="button primary">تطبيق</button><button id="videoCancelCrop" class="text-button">إلغاء</button></div>
+   <div class="video-transport" dir="ltr"><button id="videoPlay" class="icon-button" aria-label="تشغيل" disabled><span data-icon="triangle"></span></button><output id="videoTime">00:00.000 / 00:00.000</output><span class="video-transport-note" dir="rtl">حدد مكان القص من الشريط.</span><label for="videoSeek" class="sr-only">موضع التشغيل</label><input class="sr-only" id="videoSeek" type="range" min="0" max="1" step="0.001" value="0" disabled></div>
+   <div class="video-timeline-heading"><h2>اللقطات</h2><div class="video-timeline-tools"><button id="videoEarlier" class="icon-button" aria-label="تقديم اللقطة في الترتيب" disabled><span data-icon="undo"></span></button><button id="videoLater" class="icon-button" aria-label="تأخير اللقطة في الترتيب" disabled><span data-icon="redo"></span></button><button id="videoRemove" class="icon-button danger-text" aria-label="إزالة اللقطة" disabled><span data-icon="trash"></span></button></div></div>
+   <div id="videoTimeline" class="video-timeline" role="group" aria-label="الخط الزمني؛ انقر لتحديد موضع القص أو اسحب المؤشر"><div id="videoTimelineTrack" class="video-timeline-track"><div id="videoRuler" class="video-ruler" aria-hidden="true"></div><div id="videoClipLane" class="video-clip-lane"><p class="video-timeline-empty">أضف فيديو لبدء القص.</p></div><div id="videoPlayhead" class="video-playhead" hidden><div class="video-cut-anchor"><button id="videoSplit" class="video-cut-button" disabled><span data-icon="scissors"></span><span>قص هنا</span><output id="videoCutTime" dir="ltr">00:00.000</output></button></div><button id="videoPlayheadHandle" type="button" class="video-playhead-handle" role="slider" aria-label="مؤشر القص" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-orientation="horizontal"></button><span class="video-playhead-line"></span></div></div></div><p class="video-timeline-hint">انقر على المقطع أو اسحب المؤشر، ثم اضغط قص هنا.</p>
+   <p id="videoStatus" class="editor-status" role="status" aria-live="polite"></p>
+  </div>
+  <form id="videoForm" class="video-inspector panel"><fieldset id="videoFields" disabled><legend>إعدادات اللقطة</legend><p id="videoSelection" class="video-selection">اختر لقطة للتعديل.</p><div class="video-control-group"><h3><span data-icon="scissors"></span>قص المدة</h3><div class="option-pair"><div><label for="videoStart">البداية</label><input id="videoStart" dir="ltr" inputmode="decimal" value="00:00.000"></div><div><label for="videoEnd">النهاية</label><input id="videoEnd" dir="ltr" inputmode="decimal" value="00:00.000"></div></div><p id="videoSourceDuration" class="field-note"></p></div>
+   <div class="video-control-group"><label for="videoSpeed">سرعة التشغيل</label><select id="videoSpeed" dir="ltr"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></div>
+   <div class="video-control-group"><button id="videoCrop" type="button" class="button"><span data-icon="crop"></span>قص الإطار</button><p id="videoDimensions" class="field-note" dir="ltr"></p></div>
+   <div class="video-control-group"><label for="videoAudio"><span data-icon="speaker"></span>صوت اللقطة</label><select id="videoAudio"><option value="normal">عادي</option><option value="mute">مكتوم</option><option value="custom">مخصص</option></select><div id="videoVolumeControl" class="video-volume" hidden><label for="videoVolume">مستوى الصوت <output id="videoVolumeValue" dir="ltr">100%</output></label><input id="videoVolume" type="range" min="0" max="200" step="1" value="100"></div><p id="videoAudioNote" class="field-note">عدّل صوت هذه اللقطة فقط.</p></div>
+   <p class="video-output-note"><span data-icon="file"></span><span>MP4 · 30 fps<br>الدمج حسب ترتيب اللقطات.</span></p>
+  </fieldset></form>
+ </div>
+</section>
+<section id="imageEditorView" hidden aria-labelledby="imageEditorTitle">
+ <div class="editor-heading"><h1 id="imageEditorTitle">تحرير الصور</h1><div class="editor-heading-actions"><label for="editorInput" class="button"><span data-icon="image"></span>اختيار صورة</label><input id="editorInput" type="file" accept="image/*,.heic,.heif,.tiff,.ico,.svg" class="file-input"><button id="editorSave" type="submit" form="editorForm" class="button primary" disabled><span data-icon="download"></span>حفظ الصورة</button></div></div>
+ <div class="editor-layout">
+  <div class="editor-preview-panel panel">
+   <div class="editor-preview-heading"><div class="editor-preview-title"><span id="editorFileName"></span><button id="editorRemove" type="button" class="text-button danger-text" hidden disabled><span data-icon="trash"></span>إزالة الصورة</button></div><div class="editor-history-actions"><button id="editorUndo" type="button" class="icon-button" aria-label="تراجع" title="تراجع · Ctrl+Z" disabled><span data-icon="undo"></span></button><button id="editorRedo" type="button" class="icon-button" aria-label="إعادة" title="إعادة · Ctrl+Y" disabled><span data-icon="redo"></span></button><button id="editorReset" type="button" class="text-button" disabled>إعادة الضبط</button></div></div>
+   <div id="editorStage" class="editor-stage"><div id="editorEmpty" class="editor-empty"><span data-icon="edit"></span><h2>أضف صورة</h2><p>اسحبها هنا أو اخترها من جهازك.</p><label for="editorInput" class="button primary">اختيار صورة</label></div><canvas id="editorCanvas" aria-label="معاينة الصورة؛ اسحب لتحديد منطقة القص" hidden></canvas></div>
+   <div class="editor-toolbar"><button id="editorCrop" type="button" class="button secondary" aria-pressed="false" disabled><span data-icon="crop"></span>قص الصورة</button><div id="editorCropActions" class="editor-crop-actions" hidden><label for="editorCropRatio" class="sr-only">نسبة القص</label><select id="editorCropRatio" aria-label="نسبة القص" dir="ltr"><option value="free">حر</option><option value="original">الأصلية</option><option value="1:1">1:1</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="4:5">4:5</option></select><button id="editorApplyCrop" type="button" class="button primary">تطبيق</button><button id="editorCancelCrop" type="button" class="text-button">تراجع</button></div></div>
+   <p id="editorHint" class="editor-hint" role="status">ملفاتك الأصلية تبقى محفوظة.</p><p id="editorStatus" class="editor-status" role="status"></p>
+  </div>
+  <form id="editorForm" class="editor-controls panel"><fieldset id="editorFields" disabled>
+   <div class="editor-simple-section"><h2><span data-icon="sun"></span>الإضاءة والألوان</h2>
+    <div class="editor-control"><label for="editExposure">الإضاءة<output id="editExposureValue" for="editExposure">0</output></label><input id="editExposure" type="range" min="-1" max="1" step="0.1" value="0"></div>
+    <div class="editor-control"><label for="editContrast">التباين<output id="editContrastValue" for="editContrast">100</output></label><input id="editContrast" type="range" min="75" max="125" value="100"></div>
+    <div class="editor-control"><label for="editSaturation">الألوان<output id="editSaturationValue" for="editSaturation">100</output></label><input id="editSaturation" type="range" min="50" max="150" value="100"></div>
+   </div>
+  </fieldset></form>
+ </div>
+</section>
+
+<section id="preferences" hidden><h1>الإعدادات</h1><div class="preferences-card panel"><div class="preference-group"><h2 class="settings-heading"><span data-icon="folder"></span>حفظ الملفات</h2><label for="outputDirectory">مجلد حفظ النتائج</label><div class="folder-row"><input id="outputDirectory" dir="ltr" readonly><button id="browseOutput" class="button"><span data-icon="folder"></span>اختيار مجلد</button></div><p class="field-note">تُحفظ الملفات الجديدة في المجلد اللي تختاره.</p></div><div class="shortcut-settings preference-group"><h2 class="settings-heading"><span data-icon="keyboard"></span>اختصار العجلة</h2><p class="field-note">حدّد ملفًا واضغط الاختصار مطولًا لإظهار خيارات التحويل.</p><label id="shortcutLabel" for="recordShortcut">الزر أو الاختصار</label><div class="shortcut-row"><button id="recordShortcut" class="button shortcut-recorder" type="button" aria-describedby="shortcutHint" aria-pressed="false"><kbd dir="ltr">Shift</kbd><span>تغيير الاختصار</span></button><button id="resetShortcut" class="text-button" type="button">استعادة Shift</button></div><p id="shortcutHint" class="field-note" role="status">اضغط لتسجيل زر مثل F8 أو اختصار مثل Ctrl + Shift + K. اضغط Esc للإلغاء.</p></div><div class="preference-group startup-settings"><h2 class="settings-heading"><span data-icon="play"></span>بدء التشغيل</h2><div class="startup-row"><div><label for="startupEnabled">التشغيل مع بدء Windows</label><p class="field-note" id="startupHint">يعمل بالخلفية. افتحه أو أغلقه من أيقونته عند الساعة.</p></div><input id="startupEnabled" class="startup-switch" type="checkbox" role="switch" aria-describedby="startupHint" disabled></div></div><button id="savePreferences" class="button primary"><span data-icon="check"></span>حفظ الإعدادات</button><p id="settingsStatus" role="status"></p></div></section>
+  <section class="intro conversion-view"><h1 id="workspaceTitle">تحويل الملفات</h1><p id="workspaceSubtitle">اختر ملفاتك، ثم الصيغة.</p></section>
+  <section class="workspace conversion-view" id="workspace" aria-label="تحويل الملفات">
+   <div class="file-panel panel"><div class="panel-heading"><h2>الملفات</h2><button class="text-button" id="clearSelection" hidden>إزالة الكل</button></div>
+    <div class="dropzone" id="dropzone"><div class="upload-icon" data-icon="upload"></div><h3 id="dropTitle">اسحب ملفاتك هنا</h3><label class="button primary file-button" for="fileInput"><span data-icon="plus"></span>اختيار الملفات</label><input type="file" id="fileInput" multiple class="file-input"></div>
+    <div class="selection-toolbar" id="selectionToolbar" hidden><span id="fileSummary"></span><div><label class="text-button" for="folderInput">إضافة مجلد</label><input type="file" id="folderInput" multiple webkitdirectory class="file-input"></div></div>
+    <ul class="file-list" id="fileList" aria-label="الملفات المختارة"></ul>
+    <div class="empty-foot" id="emptyFoot"><span data-icon="check"></span>ملفاتك محفوظة، وكل شي يصير داخل جهازك.</div>
+   </div>
+   <form class="settings-panel panel" id="convertForm"><h2 id="outputHeading">صيغة الإخراج</h2>
+    <div id="compressionControls" hidden>
+     <div class="compression-slider-header"><label for="compressionStrength">قوة الضغط</label><output id="compressionPercent" for="compressionStrength" dir="ltr">50<span>%</span></output></div>
+     <input id="compressionStrength" type="range" min="1" max="90" value="50" aria-describedby="compressionQualityNote" style="--range-fill:55.06%">
+     <div class="compression-scale" aria-hidden="true"><span>جودة أعلى</span><span>حجم أصغر</span></div>
+     <p id="compressionQualityNote" class="sr-only">النسبة تضبط جودة الضغط؛ مقدار التوفير يعتمد على الملف.</p>
+     <details id="compressionExtra" class="compression-extra"><summary>الحجم والأبعاد <span data-icon="down"></span></summary>
+      <div class="compression-extra-content">
+       <div class="compression-target"><label class="compression-toggle"><input type="checkbox" id="compressionTargetEnabled">حجم محدد لكل ملف</label><div id="compressionTargetFields" class="target-fields" hidden><label class="sr-only" for="compressionTarget">الحجم المستهدف</label><input id="compressionTarget" type="number" min="0.001" max="64" step="any" value="1" required disabled dir="ltr"><label class="sr-only" for="compressionUnit">وحدة الحجم</label><select id="compressionUnit" disabled><option value="1048576">MB</option><option value="1024">KB</option></select></div></div>
+       <div id="compressionDimensions" class="compression-dimensions" hidden><p class="control-caption">أبعاد الصور <span>اختياري · مع الحفاظ على النسبة</span></p><div class="option-pair"><div><label for="compressionWidth">العرض px</label><input id="compressionWidth" type="number" min="1" max="8192" placeholder="تلقائي"></div><div><label for="compressionHeight">الارتفاع px</label><input id="compressionHeight" type="number" min="1" max="8192" placeholder="تلقائي"></div></div></div>
+       <p id="compressionFormatNote" class="field-note">ملفاتك الأصلية محفوظة.</p>
+      </div>
+     </details>
+     <div class="compression-footer"><div id="compressionEstimate" class="compression-estimate" role="status" aria-live="polite" aria-atomic="true"><p id="compressionEstimateLabel">الحجم المتوقع</p><div id="compressionEstimateNumbers" class="estimate-numbers" dir="ltr" hidden><span id="compressionBefore"></span><span class="estimate-arrow" aria-hidden="true">→</span><strong id="compressionAfter"></strong></div><p id="compressionEstimateSaving">اختر ملفاتك عشان تشوف التقدير.</p></div><button class="button primary" id="compressBtn" type="submit" disabled><span data-icon="compress"></span>اضغط الملفات</button></div>
+    </div>
+    <div class="conversion-row" dir="ltr"><label class="sr-only" for="sourceFormat">الصيغة الأصلية</label><output class="source-format" id="sourceFormat" aria-live="polite">FILE</output><span class="conversion-to">to</span><label class="sr-only" for="formatSelect">الصيغة المطلوبة</label><select id="formatSelect" required disabled aria-label="الصيغة المطلوبة"></select></div>
+    <p class="convert-hint" id="convertHint" role="status"></p>
+    <div class="conversion-controls"><div class="tool-mode" id="toolMode" hidden><label for="toolSelect">العملية</label><select id="toolSelect"></select></div><p id="toolDescription" hidden></p><div id="options" class="inline-options"></div></div>
+    <div class="convert-submit"><button class="button primary convert-button" id="convertBtn" type="submit" disabled><span data-icon="swap"></span><span>حوّل الملفات</span></button></div>
+   </form>
+  </section>
+  <section class="tools-section" hidden aria-labelledby="toolsTitle"><div class="section-heading"><div><h2 id="toolsTitle">أداة لكل مهمة</h2><p>اختر ما تحتاجه، وسنضبط التحويل لك.</p></div><label class="search-box"><span data-icon="search"></span><input id="toolSearch" type="search" aria-label="ابحث عن أداة" placeholder="ابحث عن أداة..."></label></div><div class="tool-grid" id="toolGrid"></div><p id="noTools" class="empty-state" hidden>لا توجد أدوات تطابق بحثك.</p></section>
+  <section class="jobs-section" id="jobsSection" hidden aria-labelledby="jobsTitle"><div class="section-heading"><div><h1 id="jobsTitle">عمليات التحويل</h1></div><div class="activity-actions"><button class="text-button" id="resetActivity" disabled><span data-icon="reset"></span>تصفير عمليات التحويل</button><button class="text-button danger-text" id="clearRuntime">تنظيف الملفات المؤقتة</button></div></div><div class="activity-summary" aria-label="إحصاءات عمليات التحويل"><div><span class="activity-dot completed"></span><span>مكتملة</span><strong id="statCompleted">0</strong></div><div><span class="activity-dot running"></span><span>جارية</span><strong id="statActive">0</strong></div><div><span class="activity-dot failed"></span><span>تعذّرت</span><strong id="statFailed">0</strong></div><div><span class="activity-dot cancelled"></span><span>ملغاة</span><strong id="statCancelled">0</strong></div></div><p class="activity-note" id="activityNote"></p><div id="jobsList"></div><div class="jobs-empty" id="jobsEmpty"><span data-icon="layers"></span><p>ستظهر نتائج تحويلك هنا</p></div></section>
+  <footer hidden><span>مُحوّل <span class="footer-dot">·</span> ملفاتك، بصيغتها الجديدة.</span><button class="text-button" id="capabilitiesBtn">الصيغ المتاحة في هذه النسخة</button></footer>
+ </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></div>
+<dialog id="dialog"><div class="dialog-header"><h2 id="dialogTitle"></h2><button class="icon-button" id="closeDialog" aria-label="إغلاق"><span data-icon="close"></span></button></div><div id="dialogBody"></div></dialog>
+</body></html>
+

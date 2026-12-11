@@ -1,0 +1,17 @@
+.runtime/
+.deps/
+.venv/
+__pycache__/
+*.pyc
+test-results/
+
+preferences.json
+work/
+
+history.sqlite3*
+
+.engines/
+
+# Runtime binaries are distributed separately in the Windows release.
+runtime/
+releases/

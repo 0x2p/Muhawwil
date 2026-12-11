@@ -1,0 +1,9 @@
+{
+  "openScale": 0.96,
+  "openRotation": -2,
+  "openDuration": 0.38,
+  "openEase": "sine.out",
+  "hoverDuration": 0.22,
+  "hoverEase": "sine.out",
+  "frameMs": 16.666666666666668
+}

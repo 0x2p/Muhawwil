@@ -1,0 +1,7 @@
+{
+  "enterDuration": 0.24,
+  "exitDuration": 0.14,
+  "enterOffset": -12,
+  "exitOffset": -6,
+  "visibleMs": 5500
+}
