@@ -4,7 +4,7 @@
 
 ## التنزيل
 
-حمّل `Muhawwil-1.0.0-Setup-x64.exe` من صفحة Releases. يدعم Windows 10 و11 بمعمارية x64. يثبّت Windows مكوّن WebView2 من Microsoft عند الحاجة. تتطلب بعض تحويلات المستندات تثبيت [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) بشكل منفصل.
+حمّل `Muhawwil-1.1.0-Setup-x64.exe` من صفحة Releases. يدعم Windows 10 و11 بمعمارية x64. يثبّت Windows مكوّن WebView2 من Microsoft عند الحاجة. تتطلب بعض تحويلات المستندات تثبيت [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) بشكل منفصل.
 
 ## المصدر والبناء
 

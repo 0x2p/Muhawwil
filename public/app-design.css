@@ -347,3 +347,7 @@ html[lang="en"] .image-editor-panel .editor-empty { direction: ltr; }
 :lang(en) .brand-compact { left: -4px; right: auto; }
 :lang(en) .appearance-options { direction: ltr; }
 :lang(en) body:not(.compression-mode) #convertForm > :not(.conversion-row) { direction: ltr; }
+
+body.motion-off *,body.motion-off *::before,body.motion-off *::after{transition:none!important;animation:none!important}
+.brand-lockup,.brand-compact{transform-origin:right center}
+:lang(en) .brand-lockup,:lang(en) .brand-compact{transform-origin:left center}

@@ -7,11 +7,11 @@ RequestExecutionLevel user
 !include "x64.nsh"
 !include "WinVer.nsh"
 !ifndef OUTPUT
-  !define OUTPUT "..\Muhawwil-Setup-1.0.0-x64.exe"
+  !define OUTPUT "..\Muhawwil-Setup-1.1.0-x64.exe"
 !endif
 !define APPKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Muhawwil"
 !define WEBVIEW2 "Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
-Name "مُحوّل 1.0.0"
+Name "مُحوّل 1.1.0"
 OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\Programs\Muhawwil"
 !ifndef EXTRACT_TEST
@@ -26,11 +26,11 @@ Var Frontend
     WriteINIStr "$EXEDIR\install-progress.ini" "Install" "Progress" "${Value}"
   ${EndIf}
 !macroend
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey /LANG=1033 "ProductName" "Muhawwil"
 VIAddVersionKey /LANG=1033 "FileDescription" "Muhawwil Setup"
-VIAddVersionKey /LANG=1033 "FileVersion" "1.0.0"
-VIAddVersionKey /LANG=1033 "ProductVersion" "1.0.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "1.1.0"
+VIAddVersionKey /LANG=1033 "ProductVersion" "1.1.0"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "Muhawwil"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Muhawwil.exe"
@@ -124,7 +124,7 @@ Section "Muhawwil" Install
     WriteUninstaller "$INSTDIR\Uninstall.exe"
     CreateShortcut "$SMPROGRAMS\مُحوّل.lnk" "$INSTDIR\Muhawwil.exe" '' "$INSTDIR\Muhawwil.exe"
     WriteRegStr HKCU "${APPKEY}" "DisplayName" "مُحوّل"
-    WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "1.0.0"
+    WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "1.1.0"
     WriteRegStr HKCU "${APPKEY}" "Publisher" "مُحوّل"
     WriteRegStr HKCU "${APPKEY}" "InstallLocation" "$INSTDIR"
     WriteRegStr HKCU "${APPKEY}" "DisplayIcon" "$INSTDIR\Muhawwil.exe"

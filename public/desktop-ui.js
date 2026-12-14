@@ -30,7 +30,7 @@ document.querySelector('#convertViewBtn').addEventListener('click',()=>showView(
 document.querySelector('#compressViewBtn').addEventListener('click',()=>showView('compress'));
 document.querySelector('#imageEditorBtn').addEventListener('click',()=>showView('edit'));
 document.querySelector('#browseOutput').addEventListener('click',async()=>{try{const chosen=await desktopApi().choose_output_folder();if(chosen){document.querySelector('#outputDirectory').value=chosen;document.querySelector('#settingsStatus').textContent=translateUI('اضغط حفظ الإعدادات لتطبيق المجلد الجديد.');}}catch(e){document.querySelector('#settingsStatus').textContent=e.message;}});
-document.querySelector('#savePreferences').addEventListener('click',async()=>{try{const result=await desktopApi().save_settings(document.querySelector('#outputDirectory').value,wheelShortcut,startupChange());if(!result.ok)throw new Error(result.error);desktopSettings=result.settings;setWheelShortcut(desktopSettings.wheelShortcut);updateStartupControl(desktopSettings);updateWheelShortcutSummary(desktopSettings.wheelShortcut||'Shift');document.querySelector('#settingsStatus').textContent=translateUI('تم حفظ الإعدادات.');}catch(e){document.querySelector('#settingsStatus').textContent=e.message;}});
+document.querySelector('#savePreferences').addEventListener('click',async()=>{try{const result=await desktopApi().save_settings(document.querySelector('#outputDirectory').value,wheelShortcut,startupChange(),document.querySelector('#motionEnabled').checked);if(!result.ok)throw new Error(result.error);desktopSettings=result.settings;window.applyMotion(desktopSettings.motionEnabled);setWheelShortcut(desktopSettings.wheelShortcut);updateStartupControl(desktopSettings);updateWheelShortcutSummary(desktopSettings.wheelShortcut||'Shift');document.querySelector('#settingsStatus').textContent=translateUI('تم حفظ الإعدادات.');}catch(e){document.querySelector('#settingsStatus').textContent=e.message;}});
 async function refreshArchive(manual=false){
  if(archiveDeleting){if(manual)archiveRefreshQueued=true;return;}
  if(archiveLoading){if(manual)archiveRefreshQueued=true;return;}
@@ -231,6 +231,7 @@ async function initializeDesktopTheme() {
    await changeDesktopTheme(currentTheme);
   }
   const preferences = await api.get_settings();
+  window.applyMotion(preferences.motionEnabled);
   if (!desktopSettings) updateWheelShortcutSummary(preferences.wheelShortcut || 'Shift');
  } catch (error) {
   toast(error.message, true);
@@ -251,6 +252,7 @@ try {
 } catch {}
 
 function updateStartupControl(saved){
+ document.querySelector('#motionEnabled').checked=saved.motionEnabled ?? !matchMedia('(prefers-reduced-motion: reduce)').matches;
  const control=document.querySelector('#startupEnabled');control.checked=Boolean(saved.startupEnabled);control.disabled=!saved.startupSupported;
  document.querySelector('#startupHint').textContent=saved.startupDisabledByWindows?translateUI('متوقف من Windows. فعّل الخيار واحفظ لتشغيله مع النظام.'):translateUI('يعمل بالخلفية. افتحه أو أغلقه من أيقونته عند الساعة.');
 }

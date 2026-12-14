@@ -64,7 +64,7 @@ class Wheel:
   ROOT.joinpath('.runtime','wheel-status.json').write_text(json.dumps({'ready':True,'pid':os.getpid(),'oleDropTarget':True,'tray':True,'gesture':'shortcut-hold','shortcut':self.shortcut,'holdMs':round(self.gesture.delay*1000),'openingMs':round(OPEN_DURATION*1000),'selectionMode':'resident' if self.selection else 'one-shot'}),encoding='utf-8')
  def refresh_shortcut(self,now):
   if now-self.shortcut_checked<.5:return
-  self.shortcut_checked=now;preferences=settings.load();shortcut=preferences['wheelShortcut']
+  self.shortcut_checked=now;preferences=settings.load();self.motion_enabled=preferences.get('motionEnabled');shortcut=preferences['wheelShortcut']
   popup=getattr(self,'notice_popup',None)
   if popup:
    popup.set_theme(preferences.get('theme'));popup.set_language(preferences.get('language','ar'))
@@ -122,7 +122,7 @@ class Wheel:
   if not self.items and not folder_info:self.notice('لا توجد صيغ تحويل متاحة لهذه الملفات.');return
   self.mode='drag' if self.down(1) else 'select'
   self.dismiss_buttons=tuple(self.down(key) for key in MOUSE_BUTTONS)
-  self.wheel_theme=settings.appearance(settings.load().get('theme'))
+  prefs=settings.load();self.wheel_theme=settings.appearance(prefs.get('theme'));self.motion_enabled=prefs.get('motionEnabled')
   x,y=self.position();self.x=x-int(CENTER);self.y=y-int(CENTER)
   # Clamp to the monitor work area, including monitors with negative origins.
   class RECT(C.Structure):_fields_=[('left',W.LONG),('top',W.LONG),('right',W.LONG),('bottom',W.LONG)]
@@ -148,19 +148,17 @@ class Wheel:
  def apply_info(self,identifier,info):
   if self.active and identifier==getattr(self,'info_id',None):self.selection_info=info;self.draw()
  def wheel_opening_pose(self,progress):
-  if self.wheel_theme!='dark':return opening_pose(progress)
-  eased=1-(1-progress)**3
-  return .86+.14*eased,-3*(1-eased)
+  return opening_pose(progress)
  def start_opening(self,reduced):
   motion=getattr(self,'motion',None)
-  if self.wheel_theme!='dark' and motion and not motion.failed:
+  if motion and not motion.failed:
    try:motion.send(len(self.items),reset=True,reduced=reduced,opening=True);return
    except (OSError,ValueError):motion.close();self.motion=None
   if reduced:self.open_scale=1;self.open_rotation=0;self.draw();return
   token=self.opening_id=getattr(self,'opening_id',0)+1;start=time.monotonic()
   def frame():
    if token!=self.opening_id or not self.active:return
-   frame_started=time.perf_counter();progress=min(1,(time.monotonic()-start)/(.28 if self.wheel_theme=='dark' else OPEN_DURATION))
+   frame_started=time.perf_counter();progress=min(1,(time.monotonic()-start)/OPEN_DURATION)
    self.open_scale,self.open_rotation=self.wheel_opening_pose(progress);self.draw()
    if progress<1:self.root.after(frame_delay(frame_started,time.perf_counter()),frame)
   frame()
@@ -178,6 +176,8 @@ class Wheel:
    self.surface_photo=ImageTk.PhotoImage(image,master=self.root);self.canvas.delete('all');self.canvas.create_image(CENTER,CENTER,image=self.surface_photo)
   else:self.surface_photo.paste(image)
  def reduced_motion(self):
+  enabled=getattr(self,'motion_enabled',None)
+  if isinstance(enabled,bool):return not enabled
   value=W.BOOL(True)
   self.user.SystemParametersInfoW(0x1042,0,C.byref(value),0)
   return not value.value
@@ -191,13 +191,13 @@ class Wheel:
   if getattr(self,'notice_popup',None):self.notice_popup.poll()
   if self.motion and not self.motion.failed:
    frame=self.motion.latest_frame()
-   if self.active and getattr(self,'wheel_theme','light')!='dark' and frame is not None and len(frame['weights'])==len(self.items):
+   if self.active and frame is not None and len(frame['weights'])==len(self.items):
     self.weights=frame['weights'];pose=frame['opening'];self.open_scale=pose['scale'];self.open_rotation=pose['rotation'];self.draw()
-  elif self.motion and self.motion.failed and self.active and getattr(self,'wheel_theme','light')!='dark' and (self.open_scale!=1 or self.open_rotation!=0):
+  elif self.motion and self.motion.failed and self.active and (self.open_scale!=1 or self.open_rotation!=0):
    self.open_scale=1;self.open_rotation=0;self.draw()
  def transition(self):
   motion=getattr(self,'motion',None)
-  if getattr(self,'wheel_theme','light')!='dark' and motion and not motion.failed:
+  if motion and not motion.failed:
    try:motion.send(len(self.items),self.highlight,reduced=self.reduced_motion());return
    except (OSError,ValueError):motion.close();self.motion=None
   token=self.animation_id=self.animation_id+1;start=time.monotonic();initial=list(self.weights);target=[1.0 if i==self.highlight else 0.0 for i in range(len(self.items))]

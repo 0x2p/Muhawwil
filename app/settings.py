@@ -48,7 +48,7 @@ def set_language(language):
         return values
 
 
-def save(directory,wheel_shortcut=None):
+def save(directory,wheel_shortcut=None,motion=None):
     shortcut=normalize(wheel_shortcut) if wheel_shortcut is not None else None
     p=Path(directory).expanduser()
     if not p.is_absolute():raise ValueError('اختر مسارًا كاملاً لمجلد الحفظ.')
@@ -58,6 +58,7 @@ def save(directory,wheel_shortcut=None):
     with LOCK:
         values=load();values['outputDirectory']=str(p)
         if shortcut is not None:values['wheelShortcut']=shortcut
+        if isinstance(motion,bool):values['motionEnabled']=motion
         persist(values)
     return load()
 

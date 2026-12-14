@@ -46,10 +46,10 @@ class DesktopAPI:
         import webview
         chosen=self._window.create_file_dialog(webview.FileDialog.FOLDER)
         return str(chosen[0]) if chosen else None
-    def save_settings(self,directory,wheel_shortcut=None,startup_enabled=None):
+    def save_settings(self,directory,wheel_shortcut=None,startup_enabled=None,motion=None):
         try:
             if startup_enabled is not None and type(startup_enabled) is not bool:raise ValueError('اختيار بدء التشغيل غير صالح.')
-            values=settings.save(directory,wheel_shortcut)
+            values=settings.save(directory,wheel_shortcut,motion)
             if startup_enabled is not None:startup.set_enabled(startup_enabled)
             return {'ok':True,'settings':values | startup.state()}
         except Exception as exc:return {'ok':False,'error':translate(str(exc), language())}

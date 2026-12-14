@@ -8,7 +8,7 @@ from pathlib import Path
 build = Path(__file__).resolve().parent
 shell = build / 'SetupBranded.exe'
 backend = build / 'Muhawwil-Backend.exe'
-setup = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else build.parent / 'Muhawwil-1.0.0-Setup-x64.exe'
+setup = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else build.parent / 'Muhawwil-1.1.0-Setup-x64.exe'
 temporary = setup.with_suffix('.tmp')
 with temporary.open('wb') as output:
     for binary in (shell, backend):

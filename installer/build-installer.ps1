@@ -40,6 +40,6 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
   & $csc /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/win32icon:$root\public\Muhawwil.ico" "/resource:$root\public\brand\muhawwil-menu-dark.png,Brand.png" /out:SetupBranded.exe SetupWindow.cs
   if ($LASTEXITCODE -ne 0) { throw 'Installer window build failed.' }
-  & $Python package-setup.py (Join-Path $build 'Muhawwil-1.0.0-Setup-x64.exe')
+  & $Python package-setup.py (Join-Path $build 'Muhawwil-1.1.0-Setup-x64.exe')
   if ($LASTEXITCODE -ne 0) { throw 'Installer packaging failed.' }
 } finally { Pop-Location }

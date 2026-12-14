@@ -13,7 +13,7 @@ using Timer = System.Windows.Forms.Timer;
 [assembly: AssemblyTitle("مثبّت مُحوّل")]
 [assembly: AssemblyProduct("مُحوّل")]
 [assembly: AssemblyDescription("مثبّت مُحوّل لنظام Windows")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 internal sealed class SetupWindow : Form
 {
@@ -157,7 +157,7 @@ internal sealed class SetupWindow : Form
 
     private void Render(bool motion)
     {
-        eyebrow.Text = arabic ? "مثبّت \u200eWindows\u200f   ·   \u200e1.0.0" : "Windows installer   ·   1.0.0";
+        eyebrow.Text = arabic ? "مثبّت \u200eWindows\u200f   ·   \u200e1.1.0" : "Windows installer   ·   1.1.0";
         heading.Text = (arabic ? TitlesAr : TitlesEn)[stage];
         detail.Text = stage == 4 ? ErrorMessage() : (arabic ? DetailAr : DetailEn)[stage];
         language.Text = arabic ? "E" : "ع";

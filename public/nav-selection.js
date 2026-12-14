@@ -33,25 +33,25 @@
   if(!layoutMoving)setBox(box);
   indicator.dataset.target=box.id;
   if(!g){indicator.style.transform=`translateY(${box.y}px)`;}
-  else if(preserveMotion&&selectionTween?.isActive()&&!reduce.matches){/* Keep an in-flight vertical move during sidebar resizing. */}
+  else if(preserveMotion&&selectionTween?.isActive()&&window.motionAllowed()){/* Keep an in-flight vertical move during sidebar resizing. */}
   else{
    const current=Number(g.getProperty(indicator,'y'))||0;
    stopSelection();
-   if(animate&&ready&&!reduce.matches&&Math.abs(current-box.y)>.5){
+   if(animate&&ready&&window.motionAllowed()&&Math.abs(current-box.y)>.5){
     indicator.dataset.moving='true';
-    selectionTween=g.to(indicator,{y:box.y,duration:.22,ease:'power3.out',overwrite:'auto',onComplete:()=>{selectionTween=null;delete indicator.dataset.moving;}});
+    selectionTween=g.to(indicator,{y:box.y,duration:.32,ease:'power2.inOut',overwrite:'auto',onComplete:()=>{selectionTween=null;delete indicator.dataset.moving;}});
    }else g.set(indicator,{y:box.y});
   }
   indicator.style.visibility='visible';sidebar.classList.add('selection-ready');ready=true;
  }
- function onView(){syncSelection(pointerNavigation);}
+ function onView(){syncSelection(true);}
  function onSidebar(event){
   const {collapsed,animate,phase}=event.detail;intendedCollapsed=collapsed;
   layoutTween?.kill();layoutTween=null;
   if(phase==='start'){
    const box=selectionBox(collapsed);if(!box)return;
-   layoutMoving=Boolean(animate&&g&&!reduce.matches);
-   if(layoutMoving)layoutTween=g.to(indicator,{x:box.x,width:box.width,height:box.height,duration:.24,ease:'power3.inOut',overwrite:'auto'});
+   layoutMoving=Boolean(animate&&g&&window.motionAllowed());
+   if(layoutMoving)layoutTween=g.to(indicator,{x:box.x,width:box.width,height:box.height,duration:.36,ease:'power3.inOut',overwrite:'auto'});
    else syncSelection(false,true);
   }else{
    layoutMoving=false;syncSelection(false,true);

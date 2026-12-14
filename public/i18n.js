@@ -1,4 +1,15 @@
 'use strict';
+// Follow Windows until the user saves an explicit app preference.
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let motionOverride;
+window.motionAllowed = () => motionOverride ?? !systemMotion.matches;
+window.applyMotion = enabled => {
+ motionOverride = typeof enabled === 'boolean' ? enabled : undefined;
+ document.body.classList.toggle('motion-off', !window.motionAllowed());
+ document.dispatchEvent(new Event('muhawwil:motion'));
+};
+systemMotion.addEventListener('change', () => window.applyMotion(motionOverride));
+window.applyMotion();
 const appLanguage = document.documentElement.lang === 'en' ? 'en' : 'ar';
 const messages = window.muhawwilEnglish || {};
 function translateUI(source) {
